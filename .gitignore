@@ -1,0 +1,35 @@
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Byte-compiled / optimized / DLL files
+*.pyo
+*.pyd
+
+# Build directories
+build/
+dist/
+
+# Test cache
+.pytest_cache/
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# Environment files
+.env
+*.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# SQLite files
+*.sqlite
+*.db

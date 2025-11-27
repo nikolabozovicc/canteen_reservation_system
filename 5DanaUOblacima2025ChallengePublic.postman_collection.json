@@ -1,0 +1,3060 @@
+{
+	"info": {
+		"_postman_id": "d81bff60-bdfd-476f-af4b-c2c8758d30aa",
+		"name": "5DanaUOblacima2025ChallengePublic",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "9893563"
+	},
+	"item": [
+		{
+			"name": "Setup",
+			"item": [
+				{
+					"name": "Create admin student",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"studentAdmin1.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"studentAdmin1.db.email\", \"nikola.petrovic@etf.com\");\r",
+									"pm.environment.set(\"studentAdmin1.db.name\", \"Nikola Petrović\");\r",
+									"pm.environment.set(\"studentAdmin1.db.isAdmin\", true);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Nikola Petrović\",\r\n    \"email\": \"nikola.petrovic@etf.com\",\r\n    \"isAdmin\": true\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/students",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"students"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create student #1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"student1.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"student1.db.name\", \"Marko Marković\");\r",
+									"pm.environment.set(\"student1.db.email\", \"marko.markovic@ftn.com\");\r",
+									"pm.environment.set(\"student1.db.isAdmin\", false);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Marko Marković\",\r\n    \"email\": \"marko.markovic@ftn.com\",\r\n    \"isAdmin\": false\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/students",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"students"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create student #2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"student2.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"student2.db.name\", \"Janko Janković\");\r",
+									"pm.environment.set(\"student2.db.email\", \"janko.jankovic@ftn.com\");\r",
+									"pm.environment.set(\"student2.db.isAdmin\", false);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Janko Janković\",\r\n    \"email\": \"janko.jankovic@ftn.com\",\r\n    \"isAdmin\": false\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/students",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"students"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create student #3",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"student3.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"student3.db.name\", \"Ana Anić\");\r",
+									"pm.environment.set(\"student3.db.email\", \"ana.anic@pmf.com\");\r",
+									"pm.environment.set(\"student3.db.isAdmin\", false);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Ana Anić\",\r\n    \"email\": \"ana.anic@pmf.com\",\r\n    \"isAdmin\": false\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/students",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"students"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create canteen - Velika menza",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"menza1.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"menza1.db.name\", \"Velika menza\");\r",
+									"pm.environment.set(\"menza1.db.location\", \"dr Sime Milosevica 4, Novi Sad\");\r",
+									"pm.environment.set(\"menza1.db.capacity\", 20);\r",
+									"pm.environment.set(\"menza1.db.meal1\", \"breakfast\");\r",
+									"pm.environment.set(\"menza1.db.meal1From\", \"07:00\");\r",
+									"pm.environment.set(\"menza1.db.meal1To\", \"10:00\");\r",
+									"pm.environment.set(\"menza1.db.meal2\", \"lunch\");\r",
+									"pm.environment.set(\"menza1.db.meal2From\", \"11:00\");\r",
+									"pm.environment.set(\"menza1.db.meal2To\", \"15:00\");\r",
+									"pm.environment.set(\"menza1.db.meal3\", \"dinner\");\r",
+									"pm.environment.set(\"menza1.db.meal3From\", \"17:00\");\r",
+									"pm.environment.set(\"menza1.db.meal3To\", \"20:00\");"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "studentId",
+								"value": "{{studentAdmin1.db.id}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Velika menza\",\r\n    \"location\": \"dr Sime Milosevica 4, Novi Sad\",\r\n    \"capacity\": 20,\r\n    \"workingHours\": [\r\n        {\r\n            \"meal\": \"breakfast\",\r\n            \"from\": \"07:00\",\r\n            \"to\": \"10:00\"\r\n        },\r\n        {\r\n            \"meal\": \"lunch\",\r\n            \"from\": \"11:00\",\r\n            \"to\": \"15:00\"\r\n        },\r\n        {\r\n            \"meal\": \"dinner\",\r\n            \"from\": \"17:00\",\r\n            \"to\": \"20:00\"\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/canteens",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"canteens"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create canteen - Mala menza",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"menza2.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"menza2.db.name\", \"Mala menza\");\r",
+									"pm.environment.set(\"menza2.db.location\", \"Vladimira Perica Valtera 6, Novi Sad\");\r",
+									"pm.environment.set(\"menza2.db.capacity\", 10);\r",
+									"pm.environment.set(\"menza2.db.meal1\", \"breakfast\");\r",
+									"pm.environment.set(\"menza2.db.meal1From\", \"07:00\");\r",
+									"pm.environment.set(\"menza2.db.meal1To\", \"09:00\");\r",
+									"pm.environment.set(\"menza2.db.meal2\", \"lunch\");\r",
+									"pm.environment.set(\"menza2.db.meal2From\", \"11:00\");\r",
+									"pm.environment.set(\"menza2.db.meal2To\", \"14:00\");\r",
+									"pm.environment.set(\"menza2.db.meal3\", \"dinner\");\r",
+									"pm.environment.set(\"menza2.db.meal3From\", \"17:00\");\r",
+									"pm.environment.set(\"menza2.db.meal3To\", \"19:00\");"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "studentId",
+								"value": "{{studentAdmin1.db.id}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Mala menza\",\r\n    \"location\": \"Vladimira Perica Valtera 6, Novi Sad\",\r\n    \"capacity\": 10,\r\n    \"workingHours\": [\r\n        {\r\n            \"meal\": \"breakfast\",\r\n            \"from\": \"07:00\",\r\n            \"to\": \"09:00\"\r\n        },\r\n        {\r\n            \"meal\": \"lunch\",\r\n            \"from\": \"11:00\",\r\n            \"to\": \"14:00\"\r\n        },\r\n        {\r\n            \"meal\": \"dinner\",\r\n            \"from\": \"17:00\",\r\n            \"to\": \"19:00\"\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/canteens",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"canteens"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create canteen - Menza za brisanje",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"menza3.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"menza3.db.name\", \"Menza za brisanje\");\r",
+									"pm.environment.set(\"menza3.db.location\", \"Vladimira Perica Valtera 4, Novi Sad\");\r",
+									"pm.environment.set(\"menza3.db.capacity\", 50);\r",
+									"pm.environment.set(\"menza3.db.meal1\", \"breakfast\");\r",
+									"pm.environment.set(\"menza3.db.meal1From\", \"07:00\");\r",
+									"pm.environment.set(\"menza3.db.meal1To\", \"09:00\");\r",
+									"pm.environment.set(\"menza3.db.meal2\", \"lunch\");\r",
+									"pm.environment.set(\"menza3.db.meal2From\", \"11:00\");\r",
+									"pm.environment.set(\"menza3.db.meal2To\", \"14:00\");"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "studentId",
+								"value": "{{studentAdmin1.db.id}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Menza za brisanje\",\r\n    \"location\": \"Vladimira Perica Valtera 4, Novi Sad\",\r\n    \"capacity\": 50,\r\n    \"workingHours\": [\r\n        {\r\n            \"meal\": \"breakfast\",\r\n            \"from\": \"07:00\",\r\n            \"to\": \"09:00\"\r\n        },\r\n        {\r\n            \"meal\": \"lunch\",\r\n            \"from\": \"11:00\",\r\n            \"to\": \"14:00\"\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/canteens",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"canteens"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create canteen - Tri kostura",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"menza5.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"menza5.db.name\", \"Tri kostura\");\r",
+									"pm.environment.set(\"menza5.db.location\", \"Obilicev venac 4, Beograd\");\r",
+									"pm.environment.set(\"menza5.db.capacity\", 10);\r",
+									"pm.environment.set(\"menza5.db.meal1\", \"breakfast\");\r",
+									"pm.environment.set(\"menza5.db.meal1From\", \"07:00\");\r",
+									"pm.environment.set(\"menza5.db.meal1To\", \"09:00\");\r",
+									"pm.environment.set(\"menza5.db.meal2\", \"lunch\");\r",
+									"pm.environment.set(\"menza5.db.meal2From\", \"11:00\");\r",
+									"pm.environment.set(\"menza5.db.meal2To\", \"14:00\");\r",
+									"pm.environment.set(\"menza5.db.meal3\", \"dinner\");\r",
+									"pm.environment.set(\"menza5.db.meal3From\", \"17:00\");\r",
+									"pm.environment.set(\"menza5.db.meal3To\", \"19:00\");"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "studentId",
+								"value": "{{studentAdmin1.db.id}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Tri Kostura\",\r\n    \"location\": \"Obilicev venac 4, Beograd\",\r\n    \"capacity\": 10,\r\n    \"workingHours\": [\r\n        {\r\n            \"meal\": \"breakfast\",\r\n            \"from\": \"07:00\",\r\n            \"to\": \"09:00\"\r\n        },\r\n        {\r\n            \"meal\": \"lunch\",\r\n            \"from\": \"11:00\",\r\n            \"to\": \"14:00\"\r\n        },\r\n        {\r\n            \"meal\": \"dinner\",\r\n            \"from\": \"17:00\",\r\n            \"to\": \"19:00\"\r\n        }\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/canteens",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"canteens"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create reservation Velika menza - dorucak u 7.30h",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza1.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza1.db.status\", jsonData.status);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza1.db.studentId\", \"student1.db.id\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza1.db.canteenId\", \"menza1.db.id\");  \r",
+									"pm.environment.set(\"rezervacijaVelikaMenza1.db.date\", \"2025-12-01\"); \r",
+									"pm.environment.set(\"rezervacijaVelikaMenza1.db.time\", \"07:30\");  \r",
+									"pm.environment.set(\"rezervacijaVelikaMenza1.db.duration\", 30);  "
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"studentId\": \"{{student1.db.id}}\",\r\n    \"canteenId\": \"{{menza1.db.id}}\",\r\n    \"date\": \"2025-12-01\", \r\n    \"time\": \"07:30\",\r\n    \"duration\": 30\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/reservations",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create reservation Velika menza - dorucak #1 u 8h",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza2.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza2.db.status\", jsonData.status);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza2.db.studentId\", \"student1.db.id\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza2.db.canteenId\", \"menza1.db.id\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza2.db.date\", \"2025-12-01\");  \r",
+									"pm.environment.set(\"rezervacijaVelikaMenza2.db.time\", \"08:00\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza2.db.duration\", 30);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"studentId\": \"{{student1.db.id}}\",\r\n    \"canteenId\": \"{{menza1.db.id}}\",\r\n    \"date\": \"2025-12-01\", \r\n    \"time\": \"08:00\",\r\n    \"duration\": 30\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/reservations",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create reservation Velika menza - dorucak #2 u 8h",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza3.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza3.db.status\", jsonData.status);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza3.db.studentId\", \"studentAdmin1.db.id\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza3.db.canteenId\", \"menza1.db.id\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza3.db.date\", \"2025-12-01\");  \r",
+									"pm.environment.set(\"rezervacijaVelikaMenza3.db.time\", \"08:00\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza3.db.duration\", 30);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"studentId\": \"{{studentAdmin1.db.id}}\",   \r\n    \"canteenId\": \"{{menza1.db.id}}\",\r\n    \"date\": \"2025-12-01\", \r\n    \"time\": \"08:00\",\r\n    \"duration\": 30\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/reservations",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create reservation Velika menza - dorucak #1 u 8.30h",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza4.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza4.db.status\", jsonData.status);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza4.db.studentId\", \"student3.db.id\"); \r",
+									"pm.environment.set(\"rezervacijaVelikaMenza4.db.canteenId\", \"menza1.db.id\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza4.db.date\", \"2025-12-01\"); \r",
+									"pm.environment.set(\"rezervacijaVelikaMenza4.db.time\", \"08:30\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza4.db.duration\", 30);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"studentId\": \"{{student3.db.id}}\", \r\n    \"canteenId\": \"{{menza1.db.id}}\",\r\n    \"date\": \"2025-12-01\",  \r\n    \"time\": \"08:30\",\r\n    \"duration\": 30\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/reservations",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create reservation Velika menza - dorucak #2 u 8.30h",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza5.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza5.db.status\", jsonData.status);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza5.db.studentId\", \"studentAdmin1.db.id\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza5.db.canteenId\", \"menza1.db.id\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza5.db.date\", \"2025-12-01\"); \r",
+									"pm.environment.set(\"rezervacijaVelikaMenza5.db.time\", \"08:30\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza5.db.duration\", 30);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"studentId\": \"{{studentAdmin1.db.id}}\",  \r\n    \"canteenId\": \"{{menza1.db.id}}\",\r\n    \"date\": \"2025-12-01\", \r\n    \"time\": \"08:30\",\r\n    \"duration\": 30\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/reservations",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create reservation Velika menza - dorucak #3 u 8.30h",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza6.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza6.db.status\", jsonData.status);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza6.db.studentId\", \"student2.db.id\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza6.db.canteenId\", \"menza1.db.id\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza6.db.date\", \"2025-12-01\");  \r",
+									"pm.environment.set(\"rezervacijaVelikaMenza6.db.time\", \"08:30\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza6.db.duration\", 30);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"studentId\": \"{{student2.db.id}}\",\r\n    \"canteenId\": \"{{menza1.db.id}}\",\r\n    \"date\": \"2025-12-01\", \r\n    \"time\": \"08:30\",\r\n    \"duration\": 30\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/reservations",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create reservation Velika menza - rucak #1 u 12h",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza7.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza7.db.status\", jsonData.status);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza7.db.studentId\", \"student1.db.id\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza7.db.canteenId\", \"menza1.db.id\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza7.db.date\", \"2025-12-01\");  \r",
+									"pm.environment.set(\"rezervacijaVelikaMenza7.db.time\", \"12:00\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza7.db.duration\", 30);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"studentId\": \"{{student1.db.id}}\",\r\n    \"canteenId\": \"{{menza1.db.id}}\",\r\n    \"date\": \"2025-12-01\", \r\n    \"time\": \"12:00\",\r\n    \"duration\": 30\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/reservations",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create reservation Velika menza - rucak #2 u 12h",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza8.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza8.db.status\", jsonData.status);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza8.db.studentId\", \"student2.db.id\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza8.db.canteenId\", \"menza1.db.id\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza8.db.date\", \"2025-12-01\"); \r",
+									"pm.environment.set(\"rezervacijaVelikaMenza8.db.time\", \"12:00\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza8.db.duration\", 30);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"studentId\": \"{{student2.db.id}}\",\r\n    \"canteenId\": \"{{menza1.db.id}}\",\r\n    \"date\": \"2025-12-01\", \r\n    \"time\": \"12:00\",\r\n    \"duration\": 30\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/reservations",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create reservation Velika menza - rucak #3 u 14h",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza9.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza9.db.status\", jsonData.status);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza9.db.studentId\", \"student1.db.id\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza9.db.canteenId\", \"menza1.db.id\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza9.db.date\", \"2025-12-01\"); \r",
+									"pm.environment.set(\"rezervacijaVelikaMenza9.db.time\", \"14:00\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza9.db.duration\", 60);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"studentId\": \"{{student1.db.id}}\",\r\n    \"canteenId\": \"{{menza1.db.id}}\",\r\n    \"date\": \"2025-12-01\", \r\n    \"time\": \"14:00\",\r\n    \"duration\": 60\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/reservations",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create reservation Velika menza - rucak #4 u 14h",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza10.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza10.db.status\", jsonData.status);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza10.db.studentId\", \"student2.db.id\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza10.db.canteenId\", \"menza1.db.id\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza10.db.date\", \"2025-12-01\"); \r",
+									"pm.environment.set(\"rezervacijaVelikaMenza10.db.time\", \"14:00\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza10.db.duration\", 60);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"studentId\": \"{{student2.db.id}}\",\r\n    \"canteenId\": \"{{menza1.db.id}}\",\r\n    \"date\": \"2025-12-01\",\r\n    \"time\": \"14:00\",\r\n    \"duration\": 60\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/reservations",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create reservation Velika menza - rucak #5 u 14h",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza11.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza11.db.status\", jsonData.status);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza11.db.studentId\", \"studentAdmin1.db.id\"); \r",
+									"pm.environment.set(\"rezervacijaVelikaMenza11.db.canteenId\", \"menza1.db.id\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza11.db.date\", \"2025-12-01\"); \r",
+									"pm.environment.set(\"rezervacijaVelikaMenza11.db.time\", \"14:00\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza11.db.duration\", 60);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"studentId\": \"{{studentAdmin1.db.id}}\", \r\n    \"canteenId\": \"{{menza1.db.id}}\",\r\n    \"date\": \"2025-12-01\",  \r\n    \"time\": \"14:00\",\r\n    \"duration\": 60\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/reservations",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create reservation Velika menza - vecera #1 u 18h",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza12.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza12.db.status\", jsonData.status);\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza12.db.studentId\", \"student1.db.id\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza12.db.canteenId\", \"menza1.db.id\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza12.db.date\", \"2025-12-01\"); \r",
+									"pm.environment.set(\"rezervacijaVelikaMenza12.db.time\", \"18:00\");\r",
+									"pm.environment.set(\"rezervacijaVelikaMenza12.db.duration\", 30);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"studentId\": \"{{student1.db.id}}\",\r\n    \"canteenId\": \"{{menza1.db.id}}\",\r\n    \"date\": \"2025-12-01\", \r\n    \"time\": \"18:00\",\r\n    \"duration\": 30\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/reservations",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create reservation Mala menza - dorucak #1 u 7.30h",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"rezervacijaMalaMenza1.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"rezervacijaMalaMenza1.db.status\", jsonData.status);\r",
+									"pm.environment.set(\"rezervacijaMalaMenza1.db.studentId\", \"student3.db.id\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza1.db.canteenId\", \"menza2.db.id\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza1.db.date\", \"2025-12-01\"); \r",
+									"pm.environment.set(\"rezervacijaMalaMenza1.db.time\", \"07:30\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza1.db.duration\", 30);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"studentId\": \"{{student3.db.id}}\",\r\n    \"canteenId\": \"{{menza2.db.id}}\",\r\n    \"date\": \"2025-12-01\", \r\n    \"time\": \"07:30\",\r\n    \"duration\": 30\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/reservations",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create reservation Mala menza - dorucak #2 u 8h",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"rezervacijaMalaMenza2.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"rezervacijaMalaMenza2.db.status\", jsonData.status);\r",
+									"pm.environment.set(\"rezervacijaMalaMenza2.db.studentId\", \"student2.db.id\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza2.db.canteenId\", \"menza2.db.id\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza2.db.date\", \"2025-12-01\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza2.db.time\", \"08:00\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza2.db.duration\", 30);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"studentId\": \"{{student2.db.id}}\",\r\n    \"canteenId\": \"{{menza2.db.id}}\",\r\n    \"date\": \"2025-12-01\",\r\n    \"time\": \"08:00\",\r\n    \"duration\": 30\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/reservations",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create reservation Mala menza - rucak #1 u 11h",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"rezervacijaMalaMenza3.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"rezervacijaMalaMenza3.db.status\", jsonData.status);\r",
+									"pm.environment.set(\"rezervacijaMalaMenza3.db.studentId\", \"student3.db.id\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza3.db.canteenId\", \"menza2.db.id\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza3.db.date\", \"2025-12-01\"); \r",
+									"pm.environment.set(\"rezervacijaMalaMenza3.db.time\", \"11:00\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza3.db.duration\", 60);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"studentId\": \"{{student3.db.id}}\",\r\n    \"canteenId\": \"{{menza2.db.id}}\",\r\n    \"date\": \"2025-12-01\",\r\n    \"time\": \"11:00\",\r\n    \"duration\": 60\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/reservations",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create reservation Mala menza - rucak #1 u 12h",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"rezervacijaMalaMenza4.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"rezervacijaMalaMenza4.db.status\", jsonData.status);\r",
+									"pm.environment.set(\"rezervacijaMalaMenza4.db.studentId\", \"student3.db.id\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza4.db.canteenId\", \"menza2.db.id\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza4.db.date\", \"2025-12-01\"); \r",
+									"pm.environment.set(\"rezervacijaMalaMenza4.db.time\", \"12:00\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza4.db.duration\", 30);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"studentId\": \"{{student3.db.id}}\",\r\n    \"canteenId\": \"{{menza2.db.id}}\",\r\n    \"date\": \"2025-12-01\",\r\n    \"time\": \"12:00\",\r\n    \"duration\": 30\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/reservations",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create reservation Mala menza - rucak #2 u 12h",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"rezervacijaMalaMenza5.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"rezervacijaMalaMenza5.db.status\", jsonData.status);\r",
+									"pm.environment.set(\"rezervacijaMalaMenza5.db.studentId\", \"studentAdmin1.db.id\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza5.db.canteenId\", \"menza2.db.id\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza5.db.date\", \"2025-12-01\"); \r",
+									"pm.environment.set(\"rezervacijaMalaMenza5.db.time\", \"12:00\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza5.db.duration\", 30);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"studentId\": \"{{studentAdmin1.db.id}}\",\r\n    \"canteenId\": \"{{menza2.db.id}}\",\r\n    \"date\": \"2025-12-01\", \r\n    \"time\": \"12:00\",\r\n    \"duration\": 30\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/reservations",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create reservation Mala menza - vecera #1 u 17:30h",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"rezervacijaMalaMenza6.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"rezervacijaMalaMenza6.db.status\", jsonData.status);\r",
+									"pm.environment.set(\"rezervacijaMalaMenza6.db.studentId\", \"student1.db.id\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza6.db.canteenId\", \"menza2.db.id\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza6.db.date\", \"2025-12-01\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza6.db.time\", \"17:30\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza6.db.duration\", 30);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"studentId\": \"{{student1.db.id}}\",\r\n    \"canteenId\": \"{{menza2.db.id}}\",\r\n    \"date\": \"2025-12-01\",\r\n    \"time\": \"17:30\",\r\n    \"duration\": 30\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/reservations",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create reservation Mala menza - vecera #2 u 18h",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"rezervacijaMalaMenza7.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"rezervacijaMalaMenza7.db.status\", jsonData.status);\r",
+									"pm.environment.set(\"rezervacijaMalaMenza7.db.studentId\", \"student2.db.id\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza7.db.canteenId\", \"menza2.db.id\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza7.db.date\", \"2025-12-01\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza7.db.time\", \"18:00\");\r",
+									"pm.environment.set(\"rezervacijaMalaMenza7.db.duration\", 60);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"studentId\": \"{{student2.db.id}}\",\r\n    \"canteenId\": \"{{menza2.db.id}}\",\r\n    \"date\": \"2025-12-01\",\r\n    \"time\": \"18:00\",\r\n    \"duration\": 60\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/reservations",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create reservation za otkazivanje Mala menza - vecera u 17h",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.environment.set(\"rezervacijaZaOtkazivanje.db.id\", jsonData.id);\r",
+									"pm.environment.set(\"rezervacijaZaOtkazivanje.db.status\", jsonData.status);\r",
+									"pm.environment.set(\"rezervacijaZaOtkazivanje.db.studentId\", \"student3.db.id\");\r",
+									"pm.environment.set(\"rezervacijaZaOtkazivanje.db.canteenId\", \"menza2.db.id\");\r",
+									"pm.environment.set(\"rezervacijaZaOtkazivanje.db.date\", \"2025-12-02\"); \r",
+									"pm.environment.set(\"rezervacijaZaOtkazivanje.db.time\", \"17:00\");\r",
+									"pm.environment.set(\"rezervacijaZaOtkazivanje.db.duration\", 30);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"studentId\": \"{{student3.db.id}}\",\r\n    \"canteenId\": \"{{menza2.db.id}}\",\r\n    \"date\": \"2025-12-02\",  \r\n    \"time\": \"17:00\",\r\n    \"duration\": 30\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/reservations",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TC1",
+			"item": [
+				{
+					"name": "TC1",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.test(\"Check data\", function () {\r",
+									"    actualNumberOfProperties = Object.keys(jsonData).length;\r",
+									"    pm.expect(actualNumberOfProperties).to.equal(4); \r",
+									"    pm.expect(jsonData.id).not.to.be.null;\r",
+									"    pm.expect(jsonData.name).to.be.equal(\"Miodrag Janković\");\r",
+									"    pm.expect(jsonData.email).to.be.equal(\"miodrag.jankovic@etf.com\");\r",
+									"    pm.expect(jsonData.isAdmin).to.be.false;\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Miodrag Janković\",\n    \"email\": \"miodrag.jankovic@etf.com\",\n    \"isAdmin\": false\n}"
+						},
+						"url": {
+							"raw": "{{baseURL}}/students",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"students"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TC2",
+			"item": [
+				{
+					"name": "TC2",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.expect(pm.response.code).not.to.be.within(200, 299);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Petar Novaković\",\n    \"isAdmin\": false\n}"
+						},
+						"url": {
+							"raw": "{{baseURL}}/students",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"students"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TC3",
+			"item": [
+				{
+					"name": "TC3",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.expect(pm.response.code).not.to.be.within(200, 299);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Nikola Petrović\",\n    \"email\": \"{{studentAdmin1.db.email}}\",\n    \"isAdmin\": false\n}"
+						},
+						"url": {
+							"raw": "{{baseURL}}/students",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"students"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TC4",
+			"item": [
+				{
+					"name": "TC4",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.test(\"Check data\", function () {\r",
+									"    actualNumberOfProperties = Object.keys(jsonData).length;\r",
+									"    pm.expect(actualNumberOfProperties).to.equal(4); \r",
+									"    pm.expect(jsonData.id).to.equal(pm.environment.get(\"student1.db.id\"));\r",
+									"    pm.expect(jsonData.name).to.equal(pm.environment.get(\"student1.db.name\"));\r",
+									"    pm.expect(jsonData.email).to.equal(pm.environment.get(\"student1.db.email\"));\r",
+									"    pm.expect(jsonData.isAdmin).to.equal(pm.environment.get(\"student1.db.isAdmin\"));\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{baseURL}}/students/{{student1.db.id}}",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"students",
+								"{{student1.db.id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TC5",
+			"item": [
+				{
+					"name": "TC5",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Check data\", function () {\r",
+									"    pm.expect(jsonData.id).not.to.be.null;\r",
+									"    pm.expect(jsonData.name).to.equal(\"Menza Bulevar\");\r",
+									"    pm.expect(jsonData.location).to.equal(\"Bulevar Mihajla Pupina 20, Novi Sad\");\r",
+									"    pm.expect(jsonData.capacity).to.equal(100);\r",
+									"\r",
+									"    pm.expect(jsonData.workingHours).to.be.an(\"array\").with.lengthOf(3);\r",
+									"\r",
+									"    var breakfast = jsonData.workingHours[0];\r",
+									"    pm.expect(breakfast.meal).to.equal(\"breakfast\");\r",
+									"    pm.expect(breakfast.from).to.equal(\"08:00\");\r",
+									"    pm.expect(breakfast.to).to.equal(\"10:00\");\r",
+									"\r",
+									"    var lunch = jsonData.workingHours[1];\r",
+									"    pm.expect(lunch.meal).to.equal(\"lunch\");\r",
+									"    pm.expect(lunch.from).to.equal(\"11:00\");\r",
+									"    pm.expect(lunch.to).to.equal(\"13:00\");\r",
+									"    \r",
+									"    var dinner = jsonData.workingHours[2];\r",
+									"    pm.expect(dinner.meal).to.equal(\"dinner\");\r",
+									"    pm.expect(dinner.from).to.equal(\"17:00\");\r",
+									"    pm.expect(dinner.to).to.equal(\"19:00\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "studentId",
+								"value": "{{studentAdmin1.db.id}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Menza Bulevar\",\n    \"location\": \"Bulevar Mihajla Pupina 20, Novi Sad\",\n    \"capacity\": 100,\n    \"workingHours\": [\n        {\n            \"meal\": \"breakfast\",\n            \"from\": \"08:00\",\n            \"to\": \"10:00\"\n        },\n        {\n            \"meal\": \"lunch\",\n            \"from\": \"11:00\",\n            \"to\": \"13:00\"\n        },\n        {\n            \"meal\": \"dinner\",\n            \"from\": \"17:00\",\n            \"to\": \"19:00\"\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{baseURL}}/canteens",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"canteens"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TC6",
+			"item": [
+				{
+					"name": "TC6",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.expect(pm.response.code).not.to.be.within(200, 299);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "studentId",
+								"value": "{{studentAdmin1.db.id}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"location\": \"Obilićev venac 4, Beograd\",\n    \"capacity\": 100,\n    \"workingHours\": [\n        {\n            \"meal\": \"breakfast\",\n            \"from\": \"08:00\",\n            \"to\": \"10:00\"\n        },\n        {\n            \"meal\": \"lunch\",\n            \"from\": \"11:00\",\n            \"to\": \"13:00\"\n        },\n        {\n            \"meal\": \"dinner\",\n            \"from\": \"17:00\",\n            \"to\": \"19:00\"\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{baseURL}}/canteens",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"canteens"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TC7",
+			"item": [
+				{
+					"name": "TC7",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Check total number\", function () {\r",
+									"    pm.expect(jsonData).to.be.an(\"array\").with.lengthOf(5);\r",
+									"});\r",
+									"\r",
+									"// Find canteens by ID (order-independent)\r",
+									"var canteen1 = jsonData.find(c => c.id === pm.environment.get(\"menza1.db.id\"));\r",
+									"var canteen2 = jsonData.find(c => c.id === pm.environment.get(\"menza2.db.id\"));\r",
+									"\r",
+									"pm.test(\"Check data for 1st\", function () {\r",
+									"    pm.expect(canteen1).to.not.be.undefined;\r",
+									"    \r",
+									"    pm.expect(canteen1.name).to.equal(pm.environment.get(\"menza1.db.name\"));\r",
+									"    pm.expect(canteen1.location).to.equal(pm.environment.get(\"menza1.db.location\"));\r",
+									"    pm.expect(canteen1.capacity).to.equal(pm.environment.get(\"menza1.db.capacity\"));\r",
+									"    \r",
+									"    pm.expect(canteen1.workingHours).to.be.an(\"array\").with.lengthOf(3);\r",
+									"    \r",
+									"    var breakfast = canteen1.workingHours[0];\r",
+									"    pm.expect(breakfast.meal).to.equal(pm.environment.get(\"menza1.db.meal1\"));\r",
+									"    pm.expect(breakfast.from).to.equal(pm.environment.get(\"menza1.db.meal1From\"));\r",
+									"    pm.expect(breakfast.to).to.equal(pm.environment.get(\"menza1.db.meal1To\"));\r",
+									"    \r",
+									"    var lunch = canteen1.workingHours[1];\r",
+									"    pm.expect(lunch.meal).to.equal(pm.environment.get(\"menza1.db.meal2\"));\r",
+									"    pm.expect(lunch.from).to.equal(pm.environment.get(\"menza1.db.meal2From\"));\r",
+									"    pm.expect(lunch.to).to.equal(pm.environment.get(\"menza1.db.meal2To\"));\r",
+									"    \r",
+									"    var dinner = canteen1.workingHours[2];\r",
+									"    pm.expect(dinner.meal).to.equal(pm.environment.get(\"menza1.db.meal3\"));\r",
+									"    pm.expect(dinner.from).to.equal(pm.environment.get(\"menza1.db.meal3From\"));\r",
+									"    pm.expect(dinner.to).to.equal(pm.environment.get(\"menza1.db.meal3To\"));\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Check data for 2nd\", function () {\r",
+									"    pm.expect(canteen2).to.not.be.undefined;\r",
+									"    \r",
+									"    pm.expect(canteen2.name).to.equal(pm.environment.get(\"menza2.db.name\"));\r",
+									"    pm.expect(canteen2.location).to.equal(pm.environment.get(\"menza2.db.location\"));\r",
+									"    pm.expect(canteen2.capacity).to.equal(pm.environment.get(\"menza2.db.capacity\"));\r",
+									"    \r",
+									"    pm.expect(canteen2.workingHours).to.be.an(\"array\").with.lengthOf(3);\r",
+									"    \r",
+									"    var breakfast = canteen2.workingHours[0];\r",
+									"    pm.expect(breakfast.meal).to.equal(pm.environment.get(\"menza2.db.meal1\"));\r",
+									"    pm.expect(breakfast.from).to.equal(pm.environment.get(\"menza2.db.meal1From\"));\r",
+									"    pm.expect(breakfast.to).to.equal(pm.environment.get(\"menza2.db.meal1To\"));\r",
+									"    \r",
+									"    var lunch = canteen2.workingHours[1];\r",
+									"    pm.expect(lunch.meal).to.equal(pm.environment.get(\"menza2.db.meal2\"));\r",
+									"    pm.expect(lunch.from).to.equal(pm.environment.get(\"menza2.db.meal2From\"));\r",
+									"    pm.expect(lunch.to).to.equal(pm.environment.get(\"menza2.db.meal2To\"));\r",
+									"    \r",
+									"    var dinner = canteen2.workingHours[2];\r",
+									"    pm.expect(dinner.meal).to.equal(pm.environment.get(\"menza2.db.meal3\"));\r",
+									"    pm.expect(dinner.from).to.equal(pm.environment.get(\"menza2.db.meal3From\"));\r",
+									"    pm.expect(dinner.to).to.equal(pm.environment.get(\"menza2.db.meal3To\"));\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{baseURL}}/canteens",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"canteens"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TC8",
+			"item": [
+				{
+					"name": "TC8",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Check data\", function () {\r",
+									"\r",
+									"    pm.expect(jsonData.id).to.equal(pm.environment.get(\"menza1.db.id\"));\r",
+									"    pm.expect(jsonData.name).to.equal(pm.environment.get(\"menza1.db.name\"));\r",
+									"    pm.expect(jsonData.location).to.equal(pm.environment.get(\"menza1.db.location\"));\r",
+									"    pm.expect(jsonData.capacity).to.equal(pm.environment.get(\"menza1.db.capacity\"));\r",
+									"    \r",
+									"    pm.expect(jsonData.workingHours).to.be.an(\"array\").with.lengthOf(3);\r",
+									"    \r",
+									"    var breakfast = jsonData.workingHours[0];\r",
+									"    pm.expect(breakfast.meal).to.equal(pm.environment.get(\"menza1.db.meal1\"));\r",
+									"    pm.expect(breakfast.from).to.equal(pm.environment.get(\"menza1.db.meal1From\"));\r",
+									"    pm.expect(breakfast.to).to.equal(pm.environment.get(\"menza1.db.meal1To\"));\r",
+									"    \r",
+									"    var lunch = jsonData.workingHours[1];\r",
+									"    pm.expect(lunch.meal).to.equal(pm.environment.get(\"menza1.db.meal2\"));\r",
+									"    pm.expect(lunch.from).to.equal(pm.environment.get(\"menza1.db.meal2From\"));\r",
+									"    pm.expect(lunch.to).to.equal(pm.environment.get(\"menza1.db.meal2To\"));\r",
+									"    \r",
+									"    var dinner = jsonData.workingHours[2];\r",
+									"    pm.expect(dinner.meal).to.equal(pm.environment.get(\"menza1.db.meal3\"));\r",
+									"    pm.expect(dinner.from).to.equal(pm.environment.get(\"menza1.db.meal3From\"));\r",
+									"    pm.expect(dinner.to).to.equal(pm.environment.get(\"menza1.db.meal3To\"));\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{baseURL}}/canteens/{{menza1.db.id}}",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"canteens",
+								"{{menza1.db.id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TC9",
+			"item": [
+				{
+					"name": "TC9",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(404);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{baseURL}}/canteens/999999999",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"canteens",
+								"999999999"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TC10",
+			"item": [
+				{
+					"name": "TC10",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Check data\", function () {\r",
+									"    pm.expect(jsonData.name).to.equal(\"Tri kostura Updated\");\r",
+									"    pm.expect(jsonData.location).to.equal(\"Obilićev venac 44, Beograd\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "studentId",
+								"value": "{{studentAdmin1.db.id}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Tri kostura Updated\",\r\n    \"location\": \"Obilićev venac 44, Beograd\"\r\n}"
+						},
+						"url": {
+							"raw": "{{baseURL}}/canteens/{{menza5.db.id}}",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"canteens",
+								"{{menza5.db.id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TC11",
+			"item": [
+				{
+					"name": "TC11",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(204);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "studentId",
+								"value": "{{studentAdmin1.db.id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseURL}}/canteens/{{menza3.db.id}}",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"canteens",
+								"{{menza3.db.id}}"
+							]
+						},
+						"description": "Deleting a Canteen would also delete historic data - this might be a good challenge task."
+					},
+					"response": []
+				},
+				{
+					"name": "Validate",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(404);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{baseURL}}/canteens/{{menza3.db.id}}",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"canteens",
+								"{{menza3.db.id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TC12",
+			"item": [
+				{
+					"name": "TC12",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Check length\", function () {\r",
+									"    pm.expect(jsonData).to.be.an(\"array\").with.lengthOf(4);\r",
+									"});\r",
+									"\r",
+									"var canteen1 = jsonData.find(c => c.canteenId === pm.environment.get(\"menza1.db.id\"));\r",
+									"var canteen2 = jsonData.find(c => c.canteenId === pm.environment.get(\"menza2.db.id\"));\r",
+									"\r",
+									"pm.test(\"Check cateens\", function () {\r",
+									"    pm.expect(canteen1).to.not.be.undefined;\r",
+									"    pm.expect(canteen2).to.not.be.undefined;\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Check slots\", function () {\r",
+									"    pm.expect(canteen1.slots).to.be.an(\"array\").that.is.not.empty;\r",
+									"    pm.expect(canteen2.slots).to.be.an(\"array\").that.is.not.empty;\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Check date\", function () {\r",
+									"    canteen1.slots.forEach(slot => {\r",
+									"        pm.expect(slot.date).to.equal(\"2025-12-01\");\r",
+									"    });\r",
+									"\r",
+									"    canteen2.slots.forEach(slot => {\r",
+									"        pm.expect(slot.date).to.equal(\"2025-12-01\");\r",
+									"    });\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Check startTime before\", function () {\r",
+									"    var firstSlotCanteen1 = canteen1.slots[0];\r",
+									"    var firstSlotCanteen2 = canteen2.slots[0];\r",
+									"    \r",
+									"    pm.expect(firstSlotCanteen1.startTime >= \"09:00\").to.be.true;\r",
+									"    pm.expect(firstSlotCanteen2.startTime >= \"09:00\").to.be.true;\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Check startTime after\", function () {\r",
+									"    var lastSlotCanteen1 = canteen1.slots[canteen1.slots.length - 1];\r",
+									"    var lastSlotCanteen2 = canteen2.slots[canteen2.slots.length - 1];\r",
+									"    \r",
+									"    pm.expect(lastSlotCanteen1.startTime <= \"12:00\").to.be.true;\r",
+									"    pm.expect(lastSlotCanteen2.startTime <= \"12:00\").to.be.true;\r",
+									"});\r",
+									"\r",
+									"// Additional structural validation\r",
+									"pm.test(\"Check Slot structure\", function () {\r",
+									"    var sampleSlot = canteen1.slots[0];\r",
+									"    pm.expect(sampleSlot).to.have.property(\"date\");\r",
+									"    pm.expect(sampleSlot).to.have.property(\"meal\");\r",
+									"    pm.expect(sampleSlot).to.have.property(\"startTime\");\r",
+									"    pm.expect(sampleSlot).to.have.property(\"remainingCapacity\");\r",
+									"    pm.expect(sampleSlot.remainingCapacity).to.be.a(\"number\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/canteens/status?startDate=2025-12-01&startTime=09:00&endDate=2025-12-01&endTime=12:00&duration=30",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"canteens",
+								"status"
+							],
+							"query": [
+								{
+									"key": "startDate",
+									"value": "2025-12-01"
+								},
+								{
+									"key": "startTime",
+									"value": "09:00"
+								},
+								{
+									"key": "endDate",
+									"value": "2025-12-01"
+								},
+								{
+									"key": "endTime",
+									"value": "12:00"
+								},
+								{
+									"key": "duration",
+									"value": "30",
+									"description": "30 or 60"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TC13",
+			"item": [
+				{
+					"name": "TC13",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"\r",
+									"pm.test(\"ID check\", function () {\r",
+									"    pm.expect(jsonData.canteenId).to.equal(pm.environment.get(\"menza1.db.id\"));\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Slots structure check\", function () {\r",
+									"    jsonData.slots.forEach(slot => {\r",
+									"        pm.expect(slot).to.have.property(\"date\");\r",
+									"        pm.expect(slot).to.have.property(\"meal\");\r",
+									"        pm.expect(slot).to.have.property(\"startTime\");\r",
+									"        pm.expect(slot).to.have.property(\"remainingCapacity\");\r",
+									"        pm.expect(slot.remainingCapacity).to.be.a(\"number\");\r",
+									"    });\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Slot details check\", function () {\r",
+									"    pm.expect(jsonData.slots).to.have.lengthOf(2);\r",
+									"    \r",
+									"    pm.expect(jsonData.slots[0].date).to.equal(\"2025-12-01\"); \r",
+									"    pm.expect(jsonData.slots[0].meal).to.equal(\"breakfast\");\r",
+									"    pm.expect(jsonData.slots[0].startTime).to.equal(\"08:00\");\r",
+									"    pm.expect(jsonData.slots[0].remainingCapacity).to.equal(18);\r",
+									"    \r",
+									"    pm.expect(jsonData.slots[1].date).to.equal(\"2025-12-01\"); \r",
+									"    pm.expect(jsonData.slots[1].meal).to.equal(\"breakfast\");\r",
+									"    pm.expect(jsonData.slots[1].startTime).to.equal(\"08:30\");\r",
+									"    pm.expect(jsonData.slots[1].remainingCapacity).to.equal(17);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/canteens/{{menza1.db.id}}/status?startDate=2025-12-01&startTime=08:00&endDate=2025-12-01&endTime=09:00&duration=30",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"canteens",
+								"{{menza1.db.id}}",
+								"status"
+							],
+							"query": [
+								{
+									"key": "startDate",
+									"value": "2025-12-01"
+								},
+								{
+									"key": "startTime",
+									"value": "08:00"
+								},
+								{
+									"key": "endDate",
+									"value": "2025-12-01"
+								},
+								{
+									"key": "endTime",
+									"value": "09:00"
+								},
+								{
+									"key": "duration",
+									"value": "30",
+									"description": "30 or 60"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TC14",
+			"item": [
+				{
+					"name": "TC14",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"\r",
+									"pm.test(\"ID check\", function () {\r",
+									"    pm.expect(jsonData.canteenId).to.equal(pm.environment.get(\"menza1.db.id\"));\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Slots structure check\", function () {\r",
+									"    jsonData.slots.forEach(slot => {\r",
+									"        pm.expect(slot).to.have.property(\"date\");\r",
+									"        pm.expect(slot).to.have.property(\"meal\");\r",
+									"        pm.expect(slot).to.have.property(\"startTime\");\r",
+									"        pm.expect(slot).to.have.property(\"remainingCapacity\");\r",
+									"        pm.expect(slot.remainingCapacity).to.be.a(\"number\");\r",
+									"    });\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Slot details check\", function () {\r",
+									"    pm.expect(jsonData.slots).to.have.lengthOf(6);\r",
+									"    \r",
+									"    // Breakfast slot 1\r",
+									"    pm.expect(jsonData.slots[0].date).to.equal(\"2025-12-01\"); \r",
+									"    pm.expect(jsonData.slots[0].meal).to.equal(\"breakfast\");\r",
+									"    pm.expect(jsonData.slots[0].startTime).to.equal(\"08:30\");\r",
+									"    pm.expect(jsonData.slots[0].remainingCapacity).to.equal(17);\r",
+									"    \r",
+									"    // Breakfast slot 2\r",
+									"    pm.expect(jsonData.slots[1].date).to.equal(\"2025-12-01\");\r",
+									"    pm.expect(jsonData.slots[1].meal).to.equal(\"breakfast\");\r",
+									"    pm.expect(jsonData.slots[1].startTime).to.equal(\"09:00\");\r",
+									"    pm.expect(jsonData.slots[1].remainingCapacity).to.equal(20);\r",
+									"    \r",
+									"    // Breakfast slot 3\r",
+									"    pm.expect(jsonData.slots[2].date).to.equal(\"2025-12-01\");\r",
+									"    pm.expect(jsonData.slots[2].meal).to.equal(\"breakfast\");\r",
+									"    pm.expect(jsonData.slots[2].startTime).to.equal(\"09:30\");\r",
+									"    pm.expect(jsonData.slots[2].remainingCapacity).to.equal(20);\r",
+									"    \r",
+									"    // Lunch slot 1\r",
+									"    pm.expect(jsonData.slots[3].date).to.equal(\"2025-12-01\");\r",
+									"    pm.expect(jsonData.slots[3].meal).to.equal(\"lunch\");\r",
+									"    pm.expect(jsonData.slots[3].startTime).to.equal(\"11:00\");\r",
+									"    pm.expect(jsonData.slots[3].remainingCapacity).to.equal(20);\r",
+									"    \r",
+									"    // Lunch slot 2\r",
+									"    pm.expect(jsonData.slots[4].date).to.equal(\"2025-12-01\");\r",
+									"    pm.expect(jsonData.slots[4].meal).to.equal(\"lunch\");\r",
+									"    pm.expect(jsonData.slots[4].startTime).to.equal(\"11:30\");\r",
+									"    pm.expect(jsonData.slots[4].remainingCapacity).to.equal(20);\r",
+									"    \r",
+									"    // Lunch slot 3\r",
+									"    pm.expect(jsonData.slots[5].date).to.equal(\"2025-12-01\");\r",
+									"    pm.expect(jsonData.slots[5].meal).to.equal(\"lunch\");\r",
+									"    pm.expect(jsonData.slots[5].startTime).to.equal(\"12:00\");\r",
+									"    pm.expect(jsonData.slots[5].remainingCapacity).to.equal(18);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/canteens/{{menza1.db.id}}/status?startDate=2025-12-01&startTime=08:30&endDate=2025-12-01&endTime=12:30&duration=30",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"canteens",
+								"{{menza1.db.id}}",
+								"status"
+							],
+							"query": [
+								{
+									"key": "startDate",
+									"value": "2025-12-01"
+								},
+								{
+									"key": "startTime",
+									"value": "08:30"
+								},
+								{
+									"key": "endDate",
+									"value": "2025-12-01"
+								},
+								{
+									"key": "endTime",
+									"value": "12:30"
+								},
+								{
+									"key": "duration",
+									"value": "30",
+									"description": "30 or 60"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TC15",
+			"item": [
+				{
+					"name": "TC15",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Slots 30 minutes apart check\", function () {\r",
+									"    for (let i = 1; i < jsonData.slots.length; i++) {\r",
+									"        var previousTime = jsonData.slots[i - 1].startTime;\r",
+									"        var currentTime = jsonData.slots[i].startTime;\r",
+									"        \r",
+									"        // Convert HH:MM to minutes\r",
+									"        var prevMinutes = parseInt(previousTime.split(':')[0]) * 60 + parseInt(previousTime.split(':')[1]);\r",
+									"        var currMinutes = parseInt(currentTime.split(':')[0]) * 60 + parseInt(currentTime.split(':')[1]);\r",
+									"        \r",
+									"        var difference = currMinutes - prevMinutes;\r",
+									"        pm.expect(difference).to.equal(30);\r",
+									"    }\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/canteens/{{menza1.db.id}}/status?startDate=2025-12-01&startTime=08:00&endDate=2025-12-01&endTime=10:00&duration=30",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"canteens",
+								"{{menza1.db.id}}",
+								"status"
+							],
+							"query": [
+								{
+									"key": "startDate",
+									"value": "2025-12-01"
+								},
+								{
+									"key": "startTime",
+									"value": "08:00"
+								},
+								{
+									"key": "endDate",
+									"value": "2025-12-01"
+								},
+								{
+									"key": "endTime",
+									"value": "10:00"
+								},
+								{
+									"key": "duration",
+									"value": "30",
+									"description": "30 or 60"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TC16",
+			"item": [
+				{
+					"name": "TC16",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Slots 60 minutes apart check\", function () {\r",
+									"    for (let i = 1; i < jsonData.slots.length; i++) {\r",
+									"        var previousTime = jsonData.slots[i - 1].startTime;\r",
+									"        var currentTime = jsonData.slots[i].startTime;\r",
+									"        \r",
+									"        // Convert HH:MM to minutes\r",
+									"        var prevMinutes = parseInt(previousTime.split(':')[0]) * 60 + parseInt(previousTime.split(':')[1]);\r",
+									"        var currMinutes = parseInt(currentTime.split(':')[0]) * 60 + parseInt(currentTime.split(':')[1]);\r",
+									"        \r",
+									"        var difference = currMinutes - prevMinutes;\r",
+									"        pm.expect(difference).to.equal(60);\r",
+									"    }\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/canteens/{{menza1.db.id}}/status?startDate=2025-12-01&startTime=07:00&endDate=2025-12-01&endTime=10:00&duration=60",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"canteens",
+								"{{menza1.db.id}}",
+								"status"
+							],
+							"query": [
+								{
+									"key": "startDate",
+									"value": "2025-12-01"
+								},
+								{
+									"key": "startTime",
+									"value": "07:00"
+								},
+								{
+									"key": "endDate",
+									"value": "2025-12-01"
+								},
+								{
+									"key": "endTime",
+									"value": "10:00"
+								},
+								{
+									"key": "duration",
+									"value": "60",
+									"description": "30 or 60"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TC17",
+			"item": [
+				{
+					"name": "TC17",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.expect(pm.response.code).not.to.be.within(200, 299);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/canteens/{{menza1.db.id}}/status?startDate=2025-12-01&startTime=08:00&endDate=2025-12-01&endTime=13:00&duration=45",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"canteens",
+								"{{menza1.db.id}}",
+								"status"
+							],
+							"query": [
+								{
+									"key": "startDate",
+									"value": "2025-12-01"
+								},
+								{
+									"key": "startTime",
+									"value": "08:00"
+								},
+								{
+									"key": "endDate",
+									"value": "2025-12-01"
+								},
+								{
+									"key": "endTime",
+									"value": "13:00"
+								},
+								{
+									"key": "duration",
+									"value": "45",
+									"description": "30 or 60"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TC18",
+			"item": [
+				{
+					"name": "TC18",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.test(\"Check data\", function () {\r",
+									"    actualNumberOfProperties = Object.keys(jsonData).length;\r",
+									"    pm.expect(actualNumberOfProperties).to.equal(7); \r",
+									"    pm.expect(jsonData.id).not.to.be.null;\r",
+									"    pm.expect(jsonData.status).to.be.equal(\"Active\");\r",
+									"    pm.expect(jsonData.studentId).to.be.equal(pm.environment.get(\"student1.db.id\"));\r",
+									"    pm.expect(jsonData.canteenId).to.be.equal(pm.environment.get(\"menza1.db.id\"));\r",
+									"    pm.expect(jsonData.date).to.be.equal(\"2025-12-02\");  \r",
+									"    pm.expect(jsonData.time).to.be.equal(\"12:00\");\r",
+									"    pm.expect(jsonData.duration).to.be.equal(60);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"studentId\": \"{{student1.db.id}}\",\r\n    \"canteenId\": \"{{menza1.db.id}}\",\r\n    \"date\": \"2025-12-02\", \r\n    \"time\": \"12:00\",\r\n    \"duration\": 60\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/reservations",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TC19",
+			"item": [
+				{
+					"name": "TC19",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.expect(pm.response.code).not.to.be.within(200, 299);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"studentId\": \"{{student1.db.id}}\",\r\n    \"canteenId\": \"{{menza1.db.id}}\",\r\n    \"date\": \"2025-12-01\",\r\n    \"time\": \"19:30\",\r\n    \"duration\": 60\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseURL}}/reservations",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TC20",
+			"item": [
+				{
+					"name": "TC20",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status check\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"var jsonData = pm.response.json();\r",
+									"pm.test(\"Check data\", function () {\r",
+									"    actualNumberOfProperties = Object.keys(jsonData).length;\r",
+									"    pm.expect(actualNumberOfProperties).to.equal(7); \r",
+									"    pm.expect(jsonData.id).to.be.equal(pm.environment.get(\"rezervacijaZaOtkazivanje.db.id\"));\r",
+									"    pm.expect(jsonData.status).to.be.equal(\"Cancelled\");\r",
+									"    pm.expect(jsonData.studentId).to.be.equal(pm.environment.get(\"student3.db.id\"));\r",
+									"    pm.expect(jsonData.canteenId).to.be.equal(pm.environment.get(\"menza2.db.id\"));\r",
+									"    pm.expect(jsonData.date).to.be.equal(pm.environment.get(\"rezervacijaZaOtkazivanje.db.date\"));\r",
+									"    pm.expect(jsonData.time).to.be.equal(pm.environment.get(\"rezervacijaZaOtkazivanje.db.time\"));\r",
+									"    pm.expect(jsonData.duration).to.be.equal(pm.environment.get(\"rezervacijaZaOtkazivanje.db.duration\"));\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "studentId",
+								"value": "{{student3.db.id}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseURL}}/reservations/{{rezervacijaZaOtkazivanje.db.id}}",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"reservations",
+								"{{rezervacijaZaOtkazivanje.db.id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
