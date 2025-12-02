@@ -1,6 +1,3 @@
-from datetime import datetime, time
-
-from models.canteen import Canteen
 from models.student import Student
 from models.reservation import Reservation
 from models.db import db
